@@ -1,0 +1,16 @@
+{
+    "id": "com.projectbavn.spotify",
+    "icon": {
+        "normal": "",
+        "pressed": "",
+        "disable": ""
+    },
+    "main": "SpotifyApp",
+    "type": "native",
+    "version": "1.0.0",
+    "defaultWindowType": "fullscreen",
+    "title": "Spotify",
+    "globalEnv": ["qt", "dbus_session"],
+    "supportedWindowType": ["NORMAL"],
+    "lafApiVersion": "2.0"
+}
