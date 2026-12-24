@@ -1083,7 +1083,7 @@ Window {
                             width: parent.width - 28
                             spacing: 8
                             Text {
-                                text: "Configurar Client ID (para Biblioteca y Búsqueda)"
+                                text: "Spotify Connect (MediaNav) ya funciona sin Client ID"
                                 color: root.ink
                                 font.family: root.face
                                 font.pixelSize: 14
@@ -1092,7 +1092,7 @@ Window {
                             Text {
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: "1. Crea una app en developer.spotify.com con Redirect URI http://<IP>:47106/callback\n2. Guarda {\"client_id\":\"TU_ID\"} en /Data/projectbavn/spotify/oauth.json"
+                                text: "Para ver tus playlists y buscar desde la pantalla: crea una app en developer.spotify.com con Redirect URI fija https://projectbavn.github.io/com.projectbavn.spotify/callback.html y guarda {\"client_id\":\"TU_ID\"} en /Data/projectbavn/spotify/oauth.json"
                                 color: root.mutedInk
                                 font.family: root.face
                                 font.pixelSize: 12

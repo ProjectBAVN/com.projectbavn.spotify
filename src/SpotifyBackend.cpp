@@ -465,13 +465,15 @@ void SpotifyBackend::startQrLogin()
     const QString challenge = QString::fromLatin1(digest.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
 
     const QString ip = detectLanIpv4();
-    m_redirectUri = QStringLiteral("http://%1:%2/callback").arg(ip).arg(kOAuthPort);
+    const QString localCallback = QStringLiteral("http://%1:%2/callback").arg(ip).arg(kOAuthPort);
+    m_redirectUri = QStringLiteral("https://projectbavn.github.io/com.projectbavn.spotify/callback.html");
 
     QUrl authUrl(QStringLiteral("https://accounts.spotify.com/authorize"));
     QUrlQuery query;
     query.addQueryItem(QStringLiteral("client_id"), m_clientId);
     query.addQueryItem(QStringLiteral("response_type"), QStringLiteral("code"));
     query.addQueryItem(QStringLiteral("redirect_uri"), m_redirectUri);
+    query.addQueryItem(QStringLiteral("state"), localCallback);
     query.addQueryItem(QStringLiteral("code_challenge_method"), QStringLiteral("S256"));
     query.addQueryItem(QStringLiteral("code_challenge"), challenge);
     query.addQueryItem(
