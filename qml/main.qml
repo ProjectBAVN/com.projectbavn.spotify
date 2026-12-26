@@ -1002,8 +1002,8 @@ Window {
                             }
                             Text {
                                 text: Spotify.authenticated
-                                          ? ("Sesión Web API: " + (Spotify.userName.length > 0 ? Spotify.userName : "Conectada"))
-                                          : "Sesión Web API: Sin iniciar"
+                                          ? ("Cuenta: " + (Spotify.userName.length > 0 ? Spotify.userName : "Conectada"))
+                                          : "Cuenta: Sin iniciar sesión"
                                 color: root.ink
                                 font.family: root.face
                                 font.pixelSize: 13
@@ -1060,7 +1060,7 @@ Window {
                                 visible: Spotify.qrActive
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: "Escanea con tu celular en la misma red. Redirect URI:\n" + Spotify.redirectUri
+                                text: "Escanea con la cámara de tu celular (en la misma red Wi-Fi)."
                                 color: root.mutedInk
                                 font.family: root.face
                                 font.pixelSize: 11
@@ -1083,7 +1083,7 @@ Window {
                             width: parent.width - 28
                             spacing: 8
                             Text {
-                                text: "Spotify Connect (MediaNav) ya funciona sin Client ID"
+                                text: "Spotify Connect disponible"
                                 color: root.ink
                                 font.family: root.face
                                 font.pixelSize: 14
@@ -1092,7 +1092,7 @@ Window {
                             Text {
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: "Para ver tus playlists y buscar desde la pantalla: crea una app en developer.spotify.com con Redirect URI fija https://projectbavn.github.io/com.projectbavn.spotify/callback.html y guarda {\"client_id\":\"TU_ID\"} en /Data/projectbavn/spotify/oauth.json"
+                                text: "Envía música desde la app de Spotify en tu celular eligiendo MediaNav."
                                 color: root.mutedInk
                                 font.family: root.face
                                 font.pixelSize: 12

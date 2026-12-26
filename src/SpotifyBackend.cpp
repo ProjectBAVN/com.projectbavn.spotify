@@ -405,7 +405,7 @@ void SpotifyBackend::renderQrCode(const QString &text)
 void SpotifyBackend::startQrLogin()
 {
     if (m_clientId.isEmpty()) {
-        setStatus(QStringLiteral("Falta Client ID en oauth.json"));
+        setStatus(QStringLiteral("Inicio de sesión no disponible"));
         return;
     }
 
@@ -413,7 +413,7 @@ void SpotifyBackend::startQrLogin()
 
     m_oauthServer = new QTcpServer(this);
     if (!m_oauthServer->listen(QHostAddress::AnyIPv4, kOAuthPort)) {
-        setStatus(QStringLiteral("No se pudo abrir puerto 47106"));
+        setStatus(QStringLiteral("No se pudo iniciar el servicio de acceso"));
         m_oauthServer->deleteLater();
         m_oauthServer = nullptr;
         return;
@@ -536,7 +536,7 @@ void SpotifyBackend::exchangeAuthCode(const QString &code)
         const QString refresh = obj.value(QStringLiteral("refresh_token")).toString();
         const int expiresIn = obj.value(QStringLiteral("expires_in")).toInt(3600);
         if (access.isEmpty()) {
-            setStatus(QStringLiteral("Token vacío de Spotify"));
+            setStatus(QStringLiteral("No se pudo completar el inicio de sesión"));
             return;
         }
         m_accessToken = access;
