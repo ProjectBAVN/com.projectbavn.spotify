@@ -7,7 +7,7 @@
     },
     "main": "SpotifyApp",
     "type": "native",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "defaultWindowType": "fullscreen",
     "title": "Spotify",
     "globalEnv": ["qt", "dbus_session"],

@@ -133,14 +133,19 @@ SpotifyBackend::~SpotifyBackend()
 
 QString SpotifyBackend::dataDir() const
 {
-    const QString primary = QStringLiteral("/Data/projectbavn/spotify");
-    QDir d(primary);
-    if (d.exists() || d.mkpath(QStringLiteral("."))) {
-        QFile probe(primary + QStringLiteral("/.rw"));
-        if (probe.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-            probe.close();
-            probe.remove();
-            return primary;
+    const QString candidates[] = {
+        QStringLiteral("/rw_data/projectbavn/spotify"),
+        QStringLiteral("/Data/projectbavn/spotify")
+    };
+    for (const QString &dirPath : candidates) {
+        QDir d(dirPath);
+        if (d.exists() || d.mkpath(QStringLiteral("."))) {
+            QFile probe(dirPath + QStringLiteral("/.rw"));
+            if (probe.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                probe.close();
+                probe.remove();
+                return dirPath;
+            }
         }
     }
     const QString fallback = QStringLiteral("/tmp/projectbavn-spotify");
@@ -545,6 +550,7 @@ void SpotifyBackend::exchangeAuthCode(const QString &code)
         m_tokenExpiresAt = QDateTime::currentMSecsSinceEpoch() / 1000 + expiresIn - 60;
         saveOAuthState();
         emit authChanged();
+        setStatus(QStringLiteral("Sesión iniciada"));
         m_pollTimer.start();
         refreshAll();
     });
@@ -653,16 +659,25 @@ void SpotifyBackend::refreshProfile()
         connect(reply, &QNetworkReply::finished, this, [this, reply]() {
             const QByteArray raw = reply->readAll();
             const QNetworkReply::NetworkError err = reply->error();
+            const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
             reply->deleteLater();
-            if (err != QNetworkReply::NoError)
+            if (err != QNetworkReply::NoError) {
+                setStatus(httpStatus == 403
+                              ? QStringLiteral("Sesión activa · Usa Spotify Connect desde tu celular")
+                              : QStringLiteral("Sesión iniciada"));
                 return;
+            }
             const QJsonObject obj = QJsonDocument::fromJson(raw).object();
-            const QString name = obj.value(QStringLiteral("display_name")).toString();
+            QString name = obj.value(QStringLiteral("display_name")).toString();
+            if (name.isEmpty())
+                name = obj.value(QStringLiteral("id")).toString();
             if (!name.isEmpty()) {
                 m_userName = name;
                 saveOAuthState();
                 emit authChanged();
                 setStatus(QStringLiteral("Conectado como ") + m_userName);
+            } else {
+                setStatus(QStringLiteral("Sesión iniciada"));
             }
         });
     });
