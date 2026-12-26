@@ -171,15 +171,19 @@ void SpotifyBackend::setStatus(const QString &text)
 void SpotifyBackend::loadOAuthState()
 {
     QFile f(oauthFilePath());
-    if (!f.open(QIODevice::ReadOnly))
-        return;
-    const QJsonObject obj = QJsonDocument::fromJson(f.readAll()).object();
-    m_clientId = obj.value(QStringLiteral("client_id")).toString().trimmed();
-    m_accessToken = obj.value(QStringLiteral("access_token")).toString().trimmed();
-    m_refreshToken = obj.value(QStringLiteral("refresh_token")).toString().trimmed();
-    m_tokenExpiresAt = obj.value(QStringLiteral("expires_at")).toVariant().toLongLong();
-    m_userName = obj.value(QStringLiteral("user_name")).toString();
-    m_deviceId = obj.value(QStringLiteral("device_id")).toString();
+    if (f.open(QIODevice::ReadOnly)) {
+        const QJsonObject obj = QJsonDocument::fromJson(f.readAll()).object();
+        m_clientId = obj.value(QStringLiteral("client_id")).toString().trimmed();
+        m_accessToken = obj.value(QStringLiteral("access_token")).toString().trimmed();
+        m_refreshToken = obj.value(QStringLiteral("refresh_token")).toString().trimmed();
+        m_tokenExpiresAt = obj.value(QStringLiteral("expires_at")).toVariant().toLongLong();
+        m_userName = obj.value(QStringLiteral("user_name")).toString();
+        m_deviceId = obj.value(QStringLiteral("device_id")).toString();
+    }
+#ifdef SPOTIFY_DEFAULT_CLIENT_ID
+    if (m_clientId.isEmpty())
+        m_clientId = QStringLiteral(SPOTIFY_DEFAULT_CLIENT_ID);
+#endif
     emit authChanged();
 }
 

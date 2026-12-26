@@ -6,7 +6,7 @@ TARGET = SpotifyApp
 CONFIG += c++11
 CONFIG -= app_bundle
 
-INCLUDEPATH += $$PWD/../../include
+INCLUDEPATH += $$PWD/include $$PWD/../../include
 
 LIBS += -llaf-core -llaf-window
 
@@ -22,3 +22,6 @@ HEADERS += \
 
 RESOURCES += \
     qml.qrc
+
+SP_CID = $$(SPOTIFY_CLIENT_ID)
+!isEmpty(SP_CID): DEFINES += SPOTIFY_DEFAULT_CLIENT_ID=\\\"$$SP_CID\\\"
